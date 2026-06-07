@@ -16,16 +16,19 @@ const userSchema = new Schema({
         type: String,
         required: true,
         minLength: 8
+    },
+    avatar: {
+        type: String,
+        default: "https://ac.goit.global/fullstack/react/default-avatar.jpg"
     }
-},
-    {
-        timestamps: true,
-        versionKey: false
+}, {
+    timestamps: true,
+    versionKey: false
 })
 
 
 
-userSchema.methods.toJSON = function () {
+userSchema.methods.toJSON = function() {
     const object = this.toObject();
     delete object.password;
     return object;

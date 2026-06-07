@@ -8,6 +8,7 @@ import { notFound } from './middleware/notFound.js';
 import { logger } from './middleware/logger.js';
 import routerProducts from './routes/productsRoutes.js';
 import routerAuth from './routes/authRoutes.js'
+import userRouter from './routes/userRoutes.js'
 import { errors } from 'celebrate';
 import cookieParser from 'cookie-parser';
 // import createHttpError from 'http-errors';
@@ -26,6 +27,7 @@ app.use(cookieParser());
 
 app.use(routerProducts);
 app.use(routerAuth);
+app.use(userRouter);
 app.use(notFound);
 app.use(errors());
 app.use(errorHandler);
